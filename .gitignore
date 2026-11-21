@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# builds & caches
+dist/
+build/
+.next/
+out/
+.turbo/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+
+# environment & secrets
+.env
+.env.*
+!.env.example
+
+# local data (repo clones, db volumes)
+.data/
+
+# editor / tooling / OS
+.vscode/
+.idea/
+.DS_Store
+*.log
+
+# next.js type shim, recreated on dev/build
+next-env.d.ts
