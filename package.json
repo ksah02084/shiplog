@@ -1,0 +1,39 @@
+{
+  "name": "shiplog",
+  "version": "0.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "biome ci .",
+    "format": "biome check --write .",
+    "typecheck": "turbo run typecheck && tsc -p tsconfig.json",
+    "test": "vitest run --project unit",
+    "test:coverage": "vitest run --project unit --coverage",
+    "test:int": "vitest run --project integration",
+    "test:int:equivalence": "vitest run --project integration apps/worker/test/equivalence.int.test.ts",
+    "test:int:rest": "SHIPLOG_SKIP_EQUIVALENCE=1 vitest run --project integration",
+    "test:e2e": "pnpm --filter @shiplog/web test:e2e",
+    "infra:up": "docker compose up -d --wait",
+    "infra:down": "docker compose down",
+    "db:generate": "pnpm --filter @shiplog/db db:generate",
+    "db:migrate": "pnpm --filter @shiplog/db db:migrate",
+    "db:seed": "pnpm --filter @shiplog/db db:seed",
+    "db:seed:large": "pnpm --filter @shiplog/db db:seed:large",
+    "cli": "pnpm --filter @shiplog/worker cli"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.8",
+    "@types/node": "24.19.2",
+    "@vitest/coverage-v8": "5.1.0",
+    "turbo": "2.11.11",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  }
+}

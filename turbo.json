@@ -1,0 +1,55 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "globalDependencies": ["tsconfig.base.json"],
+  "globalPassThroughEnv": [
+    "NODE_ENV",
+    "LOG_LEVEL",
+    "DATABASE_URL",
+    "APP_BASE_URL",
+    "REFRESH_COOLDOWN_MINUTES",
+    "MAX_ACTIVE_RUNS",
+    "REDIS_URL",
+    "GITHUB_TOKEN",
+    "EMAIL_HMAC_KEY",
+    "DATA_DIR",
+    "WORKER_CONCURRENCY",
+    "ALLOW_PRIVATE_REPOS",
+    "MAX_REPO_SIZE_MB",
+    "MAX_COMMITS",
+    "MAX_PRS",
+    "BLAME_MAX_FILES",
+    "BLAME_MAX_LINES",
+    "BLAME_CONCURRENCY",
+    "BLAME_FILE_TIMEOUT_MS",
+    "BLAME_STAGE_BUDGET_MS",
+    "CLONE_TIMEOUT_MS",
+    "GITHUB_RATE_RESERVE",
+    "RUN_RETENTION",
+    "REFRESH_INTERVAL_HOURS",
+    "LLM_PROVIDER",
+    "ANTHROPIC_API_KEY",
+    "GEMINI_API_KEY",
+    "LLM_FAST_MODEL",
+    "LLM_SMART_MODEL",
+    "LLM_CONCURRENCY",
+    "LLM_MAX_PR_SUMMARIES_PER_RUN",
+    "LLM_NARRATIVE_MIN_PRS"
+  ],
+  "tasks": {
+    "transit": {
+      "dependsOn": ["^transit"]
+    },
+    "build": {
+      "dependsOn": ["^build", "transit"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/docs/METRICS.md"],
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "typecheck": {
+      "dependsOn": ["transit"]
+    }
+  }
+}

@@ -1,0 +1,408 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.8/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": [
+      "**",
+      "!**/*.md",
+      "!**/next-env.d.ts",
+      "!packages/db/migrations",
+      "!**/*.golden.json"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineEnding": "lf",
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "always",
+      "trailingCommas": "all"
+    }
+  },
+  "css": {
+    "parser": { "tailwindDirectives": true }
+  },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "suspicious": {
+        "noExplicitAny": "error",
+        "noConsole": "error"
+      },
+      "security": {
+        "noDangerouslySetInnerHtml": "error"
+      },
+      "style": {
+        "noNonNullAssertion": "warn",
+        "useImportType": "error",
+        "noDefaultExport": "error"
+      },
+      "correctness": {
+        "useExhaustiveDependencies": "error"
+      },
+      "nursery": {
+        "noFloatingPromises": "error"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "packages/**",
+        "!packages/config/**",
+        "!**/*.int.test.ts",
+        "!packages/*/test/**"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noProcessEnv": "error"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/core/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "fs",
+                      "fs/**",
+                      "node:fs",
+                      "node:fs/**",
+                      "child_process",
+                      "child_process/**",
+                      "node:child_process",
+                      "node:child_process/**",
+                      "net",
+                      "net/**",
+                      "node:net",
+                      "node:net/**",
+                      "http",
+                      "http/**",
+                      "node:http",
+                      "node:http/**",
+                      "http2",
+                      "http2/**",
+                      "node:http2",
+                      "node:http2/**",
+                      "https",
+                      "https/**",
+                      "node:https",
+                      "node:https/**",
+                      "tls",
+                      "tls/**",
+                      "node:tls",
+                      "node:tls/**",
+                      "dgram",
+                      "dgram/**",
+                      "node:dgram",
+                      "node:dgram/**",
+                      "dns",
+                      "dns/**",
+                      "node:dns",
+                      "node:dns/**",
+                      "worker_threads",
+                      "worker_threads/**",
+                      "node:worker_threads",
+                      "node:worker_threads/**",
+                      "cluster",
+                      "cluster/**",
+                      "node:cluster",
+                      "node:cluster/**",
+                      "os",
+                      "os/**",
+                      "node:os",
+                      "node:os/**"
+                    ],
+                    "message": "core is pure: no IO or OS access (ARCHITECTURE 3.1 R1)"
+                  },
+                  {
+                    "group": ["@shiplog/*", "@shiplog/**"],
+                    "message": "core depends on no other internal package (ARCHITECTURE 3.1 R2)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/config/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@shiplog/db",
+                      "@shiplog/db/**",
+                      "@shiplog/git",
+                      "@shiplog/git/**",
+                      "@shiplog/github",
+                      "@shiplog/github/**",
+                      "@shiplog/llm",
+                      "@shiplog/llm/**"
+                    ],
+                    "message": "config depends on core only (ARCHITECTURE 3.1)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/git/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@shiplog/config",
+                      "@shiplog/config/**",
+                      "@shiplog/db",
+                      "@shiplog/db/**",
+                      "@shiplog/github",
+                      "@shiplog/github/**",
+                      "@shiplog/llm",
+                      "@shiplog/llm/**"
+                    ],
+                    "message": "adapters depend on core only (ARCHITECTURE 3.1 R2)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/db/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@shiplog/config",
+                      "@shiplog/config/**",
+                      "@shiplog/git",
+                      "@shiplog/git/**",
+                      "@shiplog/github",
+                      "@shiplog/github/**",
+                      "@shiplog/llm",
+                      "@shiplog/llm/**"
+                    ],
+                    "message": "adapters depend on core only (ARCHITECTURE 3.1 R2)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/github/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@shiplog/config",
+                      "@shiplog/config/**",
+                      "@shiplog/db",
+                      "@shiplog/db/**",
+                      "@shiplog/git",
+                      "@shiplog/git/**",
+                      "@shiplog/llm",
+                      "@shiplog/llm/**"
+                    ],
+                    "message": "adapters depend on core only (ARCHITECTURE 3.1 R2)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/llm/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@shiplog/config",
+                      "@shiplog/config/**",
+                      "@shiplog/db",
+                      "@shiplog/db/**",
+                      "@shiplog/git",
+                      "@shiplog/git/**",
+                      "@shiplog/github",
+                      "@shiplog/github/**"
+                    ],
+                    "message": "adapters depend on core only (ARCHITECTURE 3.1 R2)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/web/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@shiplog/git",
+                      "@shiplog/git/**",
+                      "@shiplog/github",
+                      "@shiplog/github/**",
+                      "@shiplog/llm",
+                      "@shiplog/llm/**",
+                      "@shiplog/worker",
+                      "@shiplog/worker/**",
+                      "@shiplog/db/write",
+                      "@shiplog/db/write/**",
+                      "@shiplog/db/schema",
+                      "@shiplog/db/schema/**",
+                      "@shiplog/db/worker",
+                      "@shiplog/db/worker/**",
+                      "@shiplog/db/testing",
+                      "@shiplog/db/testing/**",
+                      "bullmq",
+                      "bullmq/**",
+                      "drizzle-orm",
+                      "drizzle-orm/**",
+                      "node:child_process",
+                      "node:child_process/**"
+                    ],
+                    "message": "web reads via @shiplog/db/read and writes via @shiplog/db/commands only (ARCHITECTURE 3.1 R5)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/web/**/*.int.test.ts", "apps/web/e2e/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "@shiplog/git",
+                      "@shiplog/git/**",
+                      "@shiplog/github",
+                      "@shiplog/github/**",
+                      "@shiplog/llm",
+                      "@shiplog/llm/**",
+                      "@shiplog/worker",
+                      "@shiplog/worker/**",
+                      "@shiplog/db/write",
+                      "@shiplog/db/write/**",
+                      "@shiplog/db/schema",
+                      "@shiplog/db/schema/**",
+                      "@shiplog/db/worker",
+                      "@shiplog/db/worker/**",
+                      "bullmq",
+                      "bullmq/**",
+                      "drizzle-orm",
+                      "drizzle-orm/**",
+                      "node:child_process",
+                      "node:child_process/**"
+                    ],
+                    "message": "web tests may seed through @shiplog/db/testing; everything else stays off limits (ARCHITECTURE 3.1 R5)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["scripts/**"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noConsole": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "apps/web/app/**/{layout,page,loading,error,global-error,not-found,template,default,icon,apple-icon,opengraph-image,twitter-image,sitemap,robots,manifest}.{ts,tsx}",
+        "**/*.config.{ts,mts,js,mjs,cjs}"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noDefaultExport": "off"
+          }
+        }
+      }
+    }
+  ]
+}

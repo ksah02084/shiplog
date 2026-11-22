@@ -1,0 +1,17 @@
+{
+  "name": "@shiplog/config",
+  "version": "0.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@shiplog/core": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

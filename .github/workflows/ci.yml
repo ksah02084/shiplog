@@ -1,0 +1,157 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: checks (node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+
+      - uses: actions/cache@v6
+        with:
+          path: .turbo
+          key: turbo-checks-${{ matrix.node }}-${{ github.sha }}
+          restore-keys: |
+            turbo-checks-${{ matrix.node }}-
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test:coverage
+      - run: pnpm build
+
+  # Two entries, each with its own Postgres and Redis: the equivalence suite (incremental against
+  # full runs over every fixture scenario) is the longest file, the rest of the suite runs beside it.
+  integration:
+    name: integration (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: equivalence
+            run: pnpm test:int:equivalence
+            schema: false
+          - name: rest
+            run: pnpm test:int:rest
+            schema: true
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: shiplog
+          POSTGRES_PASSWORD: shiplog
+          POSTGRES_DB: shiplog_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U shiplog -d shiplog_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:8-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://shiplog:shiplog@localhost:5432/shiplog_test
+      TEST_DATABASE_URL: postgres://shiplog:shiplog@localhost:5432/shiplog_test
+      REDIS_URL: redis://localhost:6379
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Schema drift: the committed migrations must already match the Drizzle schema.
+      - name: Check schema drift
+        if: matrix.schema
+        run: |
+          pnpm db:generate
+          test -z "$(git status --porcelain packages/db/migrations)"
+
+      - if: matrix.schema
+        run: pnpm db:migrate
+      - run: ${{ matrix.run }}
+
+  e2e:
+    name: e2e (node 24)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: shiplog
+          POSTGRES_PASSWORD: shiplog
+          POSTGRES_DB: shiplog_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U shiplog -d shiplog_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgres://shiplog:shiplog@localhost:5432/shiplog_test
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Install Chromium
+        run: pnpm --filter @shiplog/web exec playwright install --with-deps chromium
+
+      # Builds the web app, then the suite's setup project migrates and seeds the demo dataset into
+      # the service database before the tests run against `next start`.
+      - run: pnpm test:e2e
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-traces
+          path: apps/web/test-results
+          retention-days: 7
