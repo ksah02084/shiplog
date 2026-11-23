@@ -1,0 +1,10 @@
+export type { CommitOrder, Lineage, RenameEvent } from './lineage';
+export { buildLineage } from './lineage';
+export type { DirInfo, ModuleAssignment, ModuleInfo, ModuleKind } from './modules';
+export { detectModules, isManifestFile, isTestFixtureDir } from './modules';
+export type { PrAreas, PrFile } from './pr-areas';
+export { summarizePrFiles } from './pr-areas';
+export type { AreaRow, HeadFile } from './rows';
+export { buildAreaRows, emptyClassCounts, moduleAreaIds, weeklyAreaIds } from './rows';
+export type { AreaNode, AreaTree } from './tree';
+export { baseName, buildAreaTree, dirOf } from './tree';
