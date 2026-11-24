@@ -1,0 +1,69 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794785595682,
+      "tag": "0000_init",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794793533703,
+      "tag": "0001_pr_commits_message_headline",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794797659906,
+      "tag": "0002_task7_run_index_blob_lines",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1794805947841,
+      "tag": "0003_task8_area_weekly_pk",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1794812737812,
+      "tag": "0004_task9_ownership_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1794823676631,
+      "tag": "0005_run_repo_weekly",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795060949266,
+      "tag": "0006_task13_repos_trgm",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795075829098,
+      "tag": "0007_task14_served_model",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795087843575,
+      "tag": "0008_task16_incremental_refresh",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+CREATE INDEX "repos_full_name_trgm_idx" ON "repos" USING gin (("owner_lower" || '/' || "name_lower") gin_trgm_ops);

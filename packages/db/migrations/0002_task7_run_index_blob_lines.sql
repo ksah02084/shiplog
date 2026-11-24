@@ -1,0 +1,2 @@
+ALTER TABLE "blob_stats" ALTER COLUMN "line_count" DROP NOT NULL;--> statement-breakpoint
+CREATE INDEX "runs_requested_key_created_at_idx" ON "runs" USING btree ("requested_key","created_at" DESC NULLS LAST);

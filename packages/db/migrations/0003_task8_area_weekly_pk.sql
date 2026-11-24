@@ -1,0 +1,3 @@
+ALTER TABLE "run_area_person_weekly" DROP CONSTRAINT "run_area_person_weekly_run_id_area_id_person_id_week_pk";--> statement-breakpoint
+ALTER TABLE "run_area_person_weekly" ADD CONSTRAINT "run_area_person_weekly_run_id_person_id_area_id_week_pk" PRIMARY KEY("run_id","person_id","area_id","week");--> statement-breakpoint
+ALTER TABLE "run_area_person_weekly" ADD COLUMN "prs_merged" integer DEFAULT 0 NOT NULL;

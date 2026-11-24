@@ -1,0 +1,1 @@
+ALTER TABLE "pr_commits" ADD COLUMN "message_headline" text;
