@@ -1,0 +1,430 @@
+{
+  "data": {
+    "rateLimit": {
+      "cost": 1,
+      "remaining": 4999,
+      "resetAt": "2027-04-02T05:49:34Z"
+    },
+    "repository": {
+      "nameWithOwner": "acme/widgets",
+      "pullRequests": {
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": null
+        },
+        "nodes": [
+          {
+            "id": "PR_synthetic1",
+            "databaseId": 7000001,
+            "number": 19,
+            "title": "Change 2",
+            "body": "Neutral comment text for the fixture.",
+            "state": "MERGED",
+            "isDraft": false,
+            "author": {
+              "__typename": "User",
+              "login": "user-a",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/1001?v=4",
+              "databaseId": 1001,
+              "name": "User A"
+            },
+            "mergedBy": {
+              "__typename": "User",
+              "login": "user-b",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/1002?v=4",
+              "databaseId": 1002,
+              "name": "User B"
+            },
+            "createdAt": "2024-09-18T20:38:49Z",
+            "updatedAt": "2024-09-18T22:44:39Z",
+            "mergedAt": "2024-09-18T21:51:15Z",
+            "closedAt": "2024-09-18T21:51:15Z",
+            "mergeCommit": {
+              "oid": "9c13c49ba052aba9eaeb62c1804d5afae10d4ad7"
+            },
+            "baseRefName": "main",
+            "additions": 12,
+            "deletions": 12,
+            "changedFiles": 4,
+            "labels": {
+              "nodes": []
+            },
+            "closingIssuesReferences": {
+              "nodes": []
+            },
+            "comments": {
+              "pageInfo": {
+                "hasNextPage": false,
+                "endCursor": null
+              },
+              "nodes": []
+            },
+            "reviews": {
+              "pageInfo": {
+                "hasNextPage": false,
+                "endCursor": null
+              },
+              "nodes": []
+            }
+          },
+          {
+            "id": "PR_synthetic2",
+            "databaseId": 7000003,
+            "number": 16,
+            "title": "Change 4",
+            "body": "Neutral comment text for the fixture.",
+            "state": "MERGED",
+            "isDraft": false,
+            "author": {
+              "__typename": "User",
+              "login": "user-a",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/1001?v=4",
+              "databaseId": 1001,
+              "name": "User A"
+            },
+            "mergedBy": {
+              "__typename": "User",
+              "login": "user-b",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/1002?v=4",
+              "databaseId": 1002,
+              "name": "User B"
+            },
+            "createdAt": "2022-10-29T00:44:41Z",
+            "updatedAt": "2022-10-30T20:06:35Z",
+            "mergedAt": "2022-10-30T18:35:46Z",
+            "closedAt": "2022-10-30T18:35:46Z",
+            "mergeCommit": {
+              "oid": "2d9649c38edb45c8fbf176bcb6a009278660bbca"
+            },
+            "baseRefName": "main",
+            "additions": 59,
+            "deletions": 2,
+            "changedFiles": 2,
+            "labels": {
+              "nodes": []
+            },
+            "closingIssuesReferences": {
+              "nodes": [
+                {
+                  "id": "I_synthetic3",
+                  "number": 12,
+                  "repository": {
+                    "nameWithOwner": "acme/widgets"
+                  }
+                }
+              ]
+            },
+            "comments": {
+              "pageInfo": {
+                "hasNextPage": false,
+                "endCursor": "cursor-1"
+              },
+              "nodes": [
+                {
+                  "createdAt": "2022-10-29T17:10:17Z",
+                  "author": {
+                    "__typename": "User",
+                    "login": "user-b",
+                    "avatarUrl": "https://avatars.githubusercontent.com/u/1002?v=4",
+                    "databaseId": 1002,
+                    "name": "User B"
+                  }
+                },
+                {
+                  "createdAt": "2022-10-29T19:48:08Z",
+                  "author": {
+                    "__typename": "User",
+                    "login": "user-a",
+                    "avatarUrl": "https://avatars.githubusercontent.com/u/1001?v=4",
+                    "databaseId": 1001,
+                    "name": "User A"
+                  }
+                },
+                {
+                  "createdAt": "2022-10-29T19:58:08Z",
+                  "author": {
+                    "__typename": "User",
+                    "login": "user-a",
+                    "avatarUrl": "https://avatars.githubusercontent.com/u/1001?v=4",
+                    "databaseId": 1001,
+                    "name": "User A"
+                  }
+                },
+                {
+                  "createdAt": "2022-10-30T18:35:49Z",
+                  "author": {
+                    "__typename": "User",
+                    "login": "user-b",
+                    "avatarUrl": "https://avatars.githubusercontent.com/u/1002?v=4",
+                    "databaseId": 1002,
+                    "name": "User B"
+                  }
+                },
+                {
+                  "createdAt": "2022-10-30T18:36:21Z",
+                  "author": {
+                    "__typename": "User",
+                    "login": "user-b",
+                    "avatarUrl": "https://avatars.githubusercontent.com/u/1002?v=4",
+                    "databaseId": 1002,
+                    "name": "User B"
+                  }
+                },
+                {
+                  "createdAt": "2022-10-30T20:06:34Z",
+                  "author": {
+                    "__typename": "User",
+                    "login": "user-a",
+                    "avatarUrl": "https://avatars.githubusercontent.com/u/1001?v=4",
+                    "databaseId": 1001,
+                    "name": "User A"
+                  }
+                }
+              ]
+            },
+            "reviews": {
+              "pageInfo": {
+                "hasNextPage": false,
+                "endCursor": "cursor-2"
+              },
+              "nodes": [
+                {
+                  "databaseId": 7000005,
+                  "state": "COMMENTED",
+                  "submittedAt": "2022-10-29T00:46:05Z",
+                  "body": "",
+                  "author": {
+                    "__typename": "User",
+                    "login": "user-a",
+                    "avatarUrl": "https://avatars.githubusercontent.com/u/1001?v=4",
+                    "databaseId": 1001,
+                    "name": "User A"
+                  },
+                  "comments": {
+                    "totalCount": 1
+                  }
+                },
+                {
+                  "databaseId": 7000006,
+                  "state": "COMMENTED",
+                  "submittedAt": "2022-10-29T05:52:49Z",
+                  "body": "",
+                  "author": {
+                    "__typename": "User",
+                    "login": "user-b",
+                    "avatarUrl": "https://avatars.githubusercontent.com/u/1002?v=4",
+                    "databaseId": 1002,
+                    "name": "User B"
+                  },
+                  "comments": {
+                    "totalCount": 1
+                  }
+                },
+                {
+                  "databaseId": 7000007,
+                  "state": "COMMENTED",
+                  "submittedAt": "2022-10-29T05:53:01Z",
+                  "body": "",
+                  "author": {
+                    "__typename": "User",
+                    "login": "user-b",
+                    "avatarUrl": "https://avatars.githubusercontent.com/u/1002?v=4",
+                    "databaseId": 1002,
+                    "name": "User B"
+                  },
+                  "comments": {
+                    "totalCount": 1
+                  }
+                },
+                {
+                  "databaseId": 7000008,
+                  "state": "COMMENTED",
+                  "submittedAt": "2022-10-29T16:27:19Z",
+                  "body": "",
+                  "author": {
+                    "__typename": "User",
+                    "login": "user-a",
+                    "avatarUrl": "https://avatars.githubusercontent.com/u/1001?v=4",
+                    "databaseId": 1001,
+                    "name": "User A"
+                  },
+                  "comments": {
+                    "totalCount": 1
+                  }
+                },
+                {
+                  "databaseId": 7000009,
+                  "state": "COMMENTED",
+                  "submittedAt": "2022-10-29T16:27:24Z",
+                  "body": "",
+                  "author": {
+                    "__typename": "User",
+                    "login": "user-a",
+                    "avatarUrl": "https://avatars.githubusercontent.com/u/1001?v=4",
+                    "databaseId": 1001,
+                    "name": "User A"
+                  },
+                  "comments": {
+                    "totalCount": 1
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "PR_synthetic4",
+            "databaseId": 7000010,
+            "number": 14,
+            "title": "Change 11",
+            "body": "Neutral comment text for the fixture.",
+            "state": "MERGED",
+            "isDraft": false,
+            "author": {
+              "__typename": "User",
+              "login": "user-a",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/1001?v=4",
+              "databaseId": 1001,
+              "name": "User A"
+            },
+            "mergedBy": {
+              "__typename": "User",
+              "login": "user-b",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/1002?v=4",
+              "databaseId": 1002,
+              "name": "User B"
+            },
+            "createdAt": "2022-10-28T21:39:00Z",
+            "updatedAt": "2022-10-29T19:37:16Z",
+            "mergedAt": "2022-10-29T17:08:40Z",
+            "closedAt": "2022-10-29T17:08:40Z",
+            "mergeCommit": {
+              "oid": "d31fa8433278027391d7c866e3d5dda1c317a805"
+            },
+            "baseRefName": "main",
+            "additions": 13,
+            "deletions": 1,
+            "changedFiles": 4,
+            "labels": {
+              "nodes": []
+            },
+            "closingIssuesReferences": {
+              "nodes": [
+                {
+                  "id": "I_synthetic5",
+                  "number": 11,
+                  "repository": {
+                    "nameWithOwner": "acme/widgets"
+                  }
+                }
+              ]
+            },
+            "comments": {
+              "pageInfo": {
+                "hasNextPage": false,
+                "endCursor": null
+              },
+              "nodes": []
+            },
+            "reviews": {
+              "pageInfo": {
+                "hasNextPage": false,
+                "endCursor": "cursor-3"
+              },
+              "nodes": [
+                {
+                  "databaseId": 7000012,
+                  "state": "COMMENTED",
+                  "submittedAt": "2022-10-29T05:27:36Z",
+                  "body": "",
+                  "author": {
+                    "__typename": "User",
+                    "login": "user-b",
+                    "avatarUrl": "https://avatars.githubusercontent.com/u/1002?v=4",
+                    "databaseId": 1002,
+                    "name": "User B"
+                  },
+                  "comments": {
+                    "totalCount": 1
+                  }
+                },
+                {
+                  "databaseId": 7000013,
+                  "state": "COMMENTED",
+                  "submittedAt": "2022-10-29T16:24:55Z",
+                  "body": "",
+                  "author": {
+                    "__typename": "User",
+                    "login": "user-a",
+                    "avatarUrl": "https://avatars.githubusercontent.com/u/1001?v=4",
+                    "databaseId": 1001,
+                    "name": "User A"
+                  },
+                  "comments": {
+                    "totalCount": 1
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "I_synthetic6",
+            "databaseId": 7000014,
+            "number": 1,
+            "title": "Change 15",
+            "body": "Neutral comment text for the fixture.",
+            "state": "CLOSED",
+            "isDraft": false,
+            "author": {
+              "__typename": "User",
+              "login": "user-c",
+              "avatarUrl": "https://avatars.githubusercontent.com/u/1003?v=4",
+              "databaseId": 1003,
+              "name": "User C"
+            },
+            "mergedBy": null,
+            "createdAt": "2016-03-20T18:35:26Z",
+            "updatedAt": "2016-03-21T12:31:35Z",
+            "mergedAt": null,
+            "closedAt": "2016-03-21T12:31:16Z",
+            "mergeCommit": null,
+            "baseRefName": "master",
+            "additions": 11,
+            "deletions": 3,
+            "changedFiles": 2,
+            "labels": {
+              "nodes": []
+            },
+            "closingIssuesReferences": {
+              "nodes": []
+            },
+            "comments": {
+              "pageInfo": {
+                "hasNextPage": false,
+                "endCursor": "cursor-4"
+              },
+              "nodes": [
+                {
+                  "createdAt": "2016-03-21T12:31:35Z",
+                  "author": {
+                    "__typename": "User",
+                    "login": "user-b",
+                    "avatarUrl": "https://avatars.githubusercontent.com/u/1002?v=4",
+                    "databaseId": 1002,
+                    "name": "User B"
+                  }
+                }
+              ]
+            },
+            "reviews": {
+              "pageInfo": {
+                "hasNextPage": false,
+                "endCursor": null
+              },
+              "nodes": []
+            }
+          }
+        ]
+      }
+    }
+  }
+}

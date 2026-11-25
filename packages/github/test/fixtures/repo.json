@@ -1,0 +1,23 @@
+{
+  "id": 424242,
+  "node_id": "R_synthetic1",
+  "name": "widgets",
+  "full_name": "acme/widgets",
+  "private": false,
+  "owner": {
+    "login": "acme",
+    "id": 1001,
+    "type": "Organization"
+  },
+  "description": "A small example repository",
+  "fork": false,
+  "created_at": "2020-01-01T00:00:00Z",
+  "pushed_at": "2024-06-01T00:00:00Z",
+  "size": 20,
+  "language": "JavaScript",
+  "default_branch": "main",
+  "archived": false,
+  "visibility": "public",
+  "stargazers_count": 0,
+  "topics": []
+}

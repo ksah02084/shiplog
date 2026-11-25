@@ -1,0 +1,198 @@
+{
+  "data": {
+    "rateLimit": {
+      "cost": 1,
+      "remaining": 4998,
+      "resetAt": "2027-04-02T05:40:11Z"
+    },
+    "nodes": [
+      {
+        "id": "PR_synthetic1",
+        "number": 19,
+        "files": {
+          "pageInfo": {
+            "hasNextPage": false,
+            "endCursor": "cursor-5"
+          },
+          "nodes": [
+            {
+              "path": "src/module-1.js",
+              "additions": 4,
+              "deletions": 4
+            },
+            {
+              "path": "src/module-2.js",
+              "additions": 2,
+              "deletions": 3
+            },
+            {
+              "path": "src/module-3.js",
+              "additions": 4,
+              "deletions": 4
+            },
+            {
+              "path": "src/module-4.js",
+              "additions": 2,
+              "deletions": 1
+            }
+          ]
+        },
+        "commits": {
+          "pageInfo": {
+            "hasNextPage": false,
+            "endCursor": "cursor-6"
+          },
+          "nodes": [
+            {
+              "commit": {
+                "oid": "5a12f74c632a3657f31073f43b5689cbdb277ab2",
+                "messageHeadline": "Commit message 16",
+                "author": {
+                  "user": {
+                    "databaseId": 1001
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "PR_synthetic2",
+        "number": 16,
+        "files": {
+          "pageInfo": {
+            "hasNextPage": false,
+            "endCursor": "cursor-7"
+          },
+          "nodes": [
+            {
+              "path": "src/module-2.js",
+              "additions": 57,
+              "deletions": 0
+            },
+            {
+              "path": "src/module-5.js",
+              "additions": 2,
+              "deletions": 2
+            }
+          ]
+        },
+        "commits": {
+          "pageInfo": {
+            "hasNextPage": false,
+            "endCursor": "cursor-5"
+          },
+          "nodes": [
+            {
+              "commit": {
+                "oid": "674d8c8f7bce5b8f5f3c6c4ff15305927777f965",
+                "messageHeadline": "Commit message 17",
+                "author": {
+                  "user": {
+                    "databaseId": 1001
+                  }
+                }
+              }
+            },
+            {
+              "commit": {
+                "oid": "6c1f069d88e41d0313736485259c2dc72adf0940",
+                "messageHeadline": "Commit message 18",
+                "author": {
+                  "user": {
+                    "databaseId": 1002
+                  }
+                }
+              }
+            },
+            {
+              "commit": {
+                "oid": "1eb974a68bff655ca4a96d8278301e0e1e125494",
+                "messageHeadline": "Commit message 19",
+                "author": {
+                  "user": {
+                    "databaseId": 1001
+                  }
+                }
+              }
+            },
+            {
+              "commit": {
+                "oid": "fd3b21691467bf7a6b83bb78387c31da51e34e0f",
+                "messageHeadline": "Commit message 20",
+                "author": {
+                  "user": {
+                    "databaseId": 1001
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "PR_synthetic4",
+        "number": 14,
+        "files": {
+          "pageInfo": {
+            "hasNextPage": false,
+            "endCursor": "cursor-5"
+          },
+          "nodes": [
+            {
+              "path": "src/module-6.js",
+              "additions": 5,
+              "deletions": 0
+            },
+            {
+              "path": "src/module-5.js",
+              "additions": 1,
+              "deletions": 1
+            },
+            {
+              "path": "src/module-7.js",
+              "additions": 5,
+              "deletions": 0
+            },
+            {
+              "path": "src/module-4.js",
+              "additions": 2,
+              "deletions": 0
+            }
+          ]
+        },
+        "commits": {
+          "pageInfo": {
+            "hasNextPage": false,
+            "endCursor": "cursor-7"
+          },
+          "nodes": [
+            {
+              "commit": {
+                "oid": "dca5c244c16a9f7304a26ae7fecb08b0a7d07ae5",
+                "messageHeadline": "Commit message 21",
+                "author": {
+                  "user": {
+                    "databaseId": 1001
+                  }
+                }
+              }
+            },
+            {
+              "commit": {
+                "oid": "c4e9075f8417cda895e7a4748e7d2b21317ab043",
+                "messageHeadline": "Commit message 22",
+                "author": {
+                  "user": {
+                    "databaseId": 1001
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

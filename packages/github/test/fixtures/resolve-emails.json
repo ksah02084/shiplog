@@ -1,0 +1,33 @@
+{
+  "data": {
+    "rateLimit": {
+      "cost": 1,
+      "remaining": 4997,
+      "resetAt": "2027-04-02T05:49:34Z"
+    },
+    "repository": {
+      "c0": {
+        "author": {
+          "user": {
+            "__typename": "User",
+            "databaseId": 1001,
+            "login": "user-a",
+            "name": "User A",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/1001?v=4"
+          }
+        }
+      },
+      "c2": {
+        "author": {
+          "user": {
+            "__typename": "User",
+            "databaseId": 1002,
+            "login": "user-b",
+            "name": "User B",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/1002?v=4"
+          }
+        }
+      }
+    }
+  }
+}

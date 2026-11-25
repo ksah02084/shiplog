@@ -1,0 +1,37 @@
+{
+  "data": {
+    "rateLimit": {
+      "cost": 1,
+      "remaining": 4996,
+      "resetAt": "2027-04-02T05:49:34Z"
+    },
+    "u0": {
+      "__typename": "User",
+      "databaseId": 1002,
+      "login": "user-b",
+      "name": "User B",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/1002?v=4"
+    },
+    "u1": null,
+    "u2": {
+      "__typename": "User",
+      "databaseId": 10137,
+      "login": "ghost",
+      "name": "Deleted user",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/10137?u=b1951d34a583cf12ec0d3b0781ba19be97726318&v=4"
+    }
+  },
+  "errors": [
+    {
+      "type": "NOT_FOUND",
+      "path": ["u1"],
+      "locations": [
+        {
+          "line": 4,
+          "column": 3
+        }
+      ],
+      "message": "Could not resolve to a User with the login of 'this-user-should-not-exist-zzz9'."
+    }
+  ]
+}

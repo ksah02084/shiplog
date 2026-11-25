@@ -1,0 +1,71 @@
+{
+  "data": {
+    "rateLimit": {
+      "cost": 1,
+      "remaining": 4998,
+      "resetAt": "2027-04-02T05:49:34Z"
+    },
+    "nodes": [
+      {
+        "id": "I_synthetic3",
+        "databaseId": 7000023,
+        "number": 12,
+        "title": "Change 24",
+        "state": "CLOSED",
+        "stateReason": "COMPLETED",
+        "createdAt": "2022-10-28T20:50:31Z",
+        "closedAt": "2022-10-30T18:35:46Z",
+        "updatedAt": "2022-10-30T18:35:46Z",
+        "author": {
+          "__typename": "User",
+          "login": "user-a",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/1001?v=4",
+          "databaseId": 1001,
+          "name": "User A"
+        },
+        "labels": {
+          "nodes": []
+        },
+        "comments": {
+          "totalCount": 6
+        },
+        "reactions": {
+          "totalCount": 0
+        },
+        "participants": {
+          "totalCount": 2
+        }
+      },
+      {
+        "id": "I_synthetic5",
+        "databaseId": 7000025,
+        "number": 11,
+        "title": "Change 26",
+        "state": "CLOSED",
+        "stateReason": "COMPLETED",
+        "createdAt": "2021-03-17T19:40:08Z",
+        "closedAt": "2022-10-29T17:08:40Z",
+        "updatedAt": "2022-10-29T17:08:40Z",
+        "author": {
+          "__typename": "User",
+          "login": "user-d",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/1004?v=4",
+          "databaseId": 1004,
+          "name": "User D"
+        },
+        "labels": {
+          "nodes": []
+        },
+        "comments": {
+          "totalCount": 4
+        },
+        "reactions": {
+          "totalCount": 0
+        },
+        "participants": {
+          "totalCount": 3
+        }
+      }
+    ]
+  }
+}
