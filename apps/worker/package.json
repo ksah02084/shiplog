@@ -1,0 +1,31 @@
+{
+  "name": "@shiplog/worker",
+  "version": "0.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../../.env src/main.ts",
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "bench:aggregate": "tsx scripts/bench-aggregate.ts",
+    "cli": "tsx --env-file-if-exists=../../.env src/cli.ts"
+  },
+  "devDependencies": {
+    "drizzle-orm": "0.45.4",
+    "tsdown": "0.23.7",
+    "tsx": "4.23.15"
+  },
+  "dependencies": {
+    "@shiplog/config": "workspace:*",
+    "@shiplog/core": "workspace:*",
+    "@shiplog/db": "workspace:*",
+    "@shiplog/git": "workspace:*",
+    "@shiplog/github": "workspace:*",
+    "@shiplog/llm": "workspace:*",
+    "bullmq": "6.7.6",
+    "ioredis": "5.10.1",
+    "pino": "10.4.0",
+    "zod": "4.6.7"
+  }
+}
